@@ -37,8 +37,11 @@ using ull = unsigned long long;
 template <typename T>
 concept Printable = requires(ostream& os, const T& v) { os << v; };
 
+// Declared up front so the container printer can find them for nested elements.
 template <typename A, typename B>
 ostream& operator<<(ostream& os, const pair<A, B>& p);
+template <typename T>
+ostream& operator<<(ostream& os, const optional<T>& o);
 
 template <typename C>
   requires(ranges::range<C> && !Printable<C>)
