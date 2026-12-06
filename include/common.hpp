@@ -34,9 +34,6 @@ using ull = unsigned long long;
 
 // ---- printing (used by check_eq failure messages) ---------------------------
 
-template <typename T>
-concept Printable = requires(ostream& os, const T& v) { os << v; };
-
 // Declared up front so the container printer can find them for nested elements.
 template <typename A, typename B>
 ostream& operator<<(ostream& os, const pair<A, B>& p);
@@ -44,7 +41,9 @@ template <typename T>
 ostream& operator<<(ostream& os, const optional<T>& o);
 
 template <typename C>
-  requires(ranges::range<C> && !Printable<C>)
+// Strings are ranges too but already print fine. (Asking "is C printable?" here
+// instead would make clang recurse into this very overload.)
+  requires(ranges::range<C> && !is_convertible_v<const C&, string_view>)
 ostream& operator<<(ostream& os, const C& c) {
     os << '[';
     bool first = true;
