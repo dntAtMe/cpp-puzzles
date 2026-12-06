@@ -1,0 +1,10 @@
+build/
+out/
+.vs/
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+
+# Advent of Code asks that personal puzzle inputs not be published.
+aoc/*/inputs/
