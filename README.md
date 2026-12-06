@@ -13,6 +13,9 @@ aoc/<year>/    dayNN.cpp   (inputs/ is gitignored)
 scripts/new.ps1
 ```
 
+C++ refresher for puzzle work (containers, algorithms, patterns, gotchas):
+[docs/cpp-algo-cheatsheet.md](docs/cpp-algo-cheatsheet.md).
+
 ## Build & test
 
 ```powershell
