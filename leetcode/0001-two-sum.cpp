@@ -14,7 +14,7 @@ public:
 };
 
 int main() {
-    Solution s;a
+    Solution s;
     vector<int> a{2, 7, 11, 15}, b{3, 2, 4}, c{3, 3};
     check_eq(s.twoSum(a, 9), (vector<int>{0, 1}));
     check_eq(s.twoSum(b, 6), (vector<int>{1, 2}));
